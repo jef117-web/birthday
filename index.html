@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, My Best Friend</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #ff758c;
+            --text: #2d3436;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background: #fff5f7;
+            color: var(--text);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Initial Landing Screen */
+        #landing {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            text-align: center;
+            transition: transform 1s ease-in-out;
+        }
+
+        .heart {
+            font-size: 50px;
+            animation: beat 1s infinite alternate;
+            cursor: pointer;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+
+        /* The Scrolling Content */
+        .content-section {
+            padding: 50px 20px;
+            max-width: 600px;
+            margin: auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s;
+        }
+
+        .content-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .personal-note {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 117, 140, 0.2);
+            margin-bottom: 40px;
+            border-left: 5px solid var(--accent);
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--accent);
+            font-size: 2.5rem;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 300px;
+            background: #eee;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            border: 2px dashed var(--accent);
+            color: #aaa;
+            /* Replace the background-image with a real URL of your friend */
+            background-size: cover;
+            background-position: center;
+        }
+
+        #final-wish {
+            text-align: center;
+            padding: 100px 20px;
+            background: var(--accent);
+            color: white;
+        }
+
+        button.start-btn {
+            background: white;
+            color: var(--accent);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="landing">
+        <div class="heart">❤️</div>
+        <h1>Hey Bestie...</h1>
+        <p>I made something just for you.</p>
+        <button class="start-btn" onclick="startJourney()">Click to Begin</button>
+    </div>
+
+    <div id="main-content" style="display:none;">
+        
+        <div class="content-section">
+            <h2>Remember when...</h2>
+            <div class="personal-note">
+                "I was thinking about that time we laughed so hard we couldn't breathe. You've been there through every high and low, and I'm so grateful for that."
+            </div>
+            <div class="photo-placeholder" style="background-image: url('https://via.placeholder.com/400x300?text=Our+First+Photo');">
+                <span>[Your Photo Here]</span>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Why you're special:</h2>
+            <div class="personal-note">
+                <ul>
+                    <li>You always know what to say.</li>
+                    <li>Your chaotic energy is unmatched.</li>
+                    <li>You're literally the sibling I chose.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-section" id="final-wish">
+            <h2>Happy Birthday! 🎂</h2>
+            <p>May this year be your best one yet. I'll be right here cheering you on.</p>
+            <p>Love you always!</p>
+            <div id="confetti-anchor"></div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function startJourney() {
+            // Hide landing, show content
+            document.getElementById('landing').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            
+            // Trigger initial confetti
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            revealSections();
+        }
+
+        // Reveal sections on scroll
+        window.addEventListener('scroll', revealSections);
+
+        function revealSections() {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                if (sectionTop < window.innerHeight - 100) {
+                    section.classList.add('visible');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
